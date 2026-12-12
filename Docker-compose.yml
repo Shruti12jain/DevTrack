@@ -1,0 +1,26 @@
+
+services:
+  postgres:
+    image: postgres:17
+    container_name: devtrack-postgres
+    restart: unless-stopped
+
+    environment:
+      POSTGRES_DB: devtrack
+      POSTGRES_USER: devtrack_user
+      POSTGRES_PASSWORD: devtrack_local_password
+
+    ports:
+      - "5433:5432"
+
+    volumes:
+      - devtrack_data:/var/lib/postgresql/data
+
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U devtrack_user -d devtrack"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+
+volumes:
+  devtrack_data:
